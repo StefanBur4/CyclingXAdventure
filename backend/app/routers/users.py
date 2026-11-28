@@ -1,12 +1,15 @@
 from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
-from app.schemas.user import UserCreate
-from app.services.user_service import create_user  
-from app.dependencies import get_db
+from app.schemas.user import UserResponse
+from app.models.user import User
+from app.services.auth_handler import get_current_active_user 
 
-router = APIRouter(prefix="\users", tags=["users"])
+router = APIRouter()
 
-@router.post("/", response_model=UserCreate)
-def create_new_user(user: UserCreate, db: Session = Depends(get_db)):
-    new_user = create_user(db, user)
-    return new_user
+# read_user_me only to get information about the user currently logged in (authenticated)
+
+@router.get("/users/me", response_model=UserResponse)
+def get_user_logged_in(current_user: User = Depends(get_current_active_user)):
+    return current_user
+
+
+ 
