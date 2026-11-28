@@ -2,6 +2,15 @@ import React, { createContext, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { loginUser, fetchUserProfile, registerUser } from '../api';
 
+
+// useState is a React hook that allows you to add state to functional components. 
+// It returns an array with two elements: the current state value and a function to update that state. 
+// In this code, useState is used to manage the authentication token and user profile information.
+// There are many other React hooks that can be used to manage state, side effects, and other aspects of functional components like 
+// useEffect, useContext, useReducer, useMemo, useCallback, and more.
+
+// const [token(=state variable), setToken(=function to update state variable)] = useState(initialValue/default value);
+
 const AuthContext = createContext({});
 
 const AuthProvider = ({ children }) => {

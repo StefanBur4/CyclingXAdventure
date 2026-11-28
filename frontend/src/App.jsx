@@ -5,6 +5,11 @@ import Register from './components/Register.jsx';
 import Login from './components/Login.jsx';
 import UserProfile from './components/UserProfile.jsx';
 
+/*
+in App.jsx is the main UI defined of the App
+*/
+
+
 const App = () => {
     return (
 
@@ -30,4 +35,4 @@ const App = () => {
     );
 };
 
-export default App;
+export default App ;

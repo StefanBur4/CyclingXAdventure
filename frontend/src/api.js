@@ -6,8 +6,9 @@ const API_URL = 'http://localhost:8000';
 
 /* 
 Syntax vor defining a error function -> const loginUser =
-In React you define components which take some input and 
+In React you define components (error functions, const) which take some input and 
 returns HTML 
+
 */
 
 const loginUser = async (credentials) => {
