@@ -1,6 +1,14 @@
 import axios from 'axios';
 
+/*Hier werden die Connection Points zu den Backend-Endpunkten gesetzt*/ 
+
 const API_URL = 'http://localhost:8000';
+
+/* 
+Syntax vor defining a error function -> const loginUser =
+In React you define components which take some input and 
+returns HTML 
+*/
 
 const loginUser = async (credentials) => {
     try {
