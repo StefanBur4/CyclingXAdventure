@@ -1,7 +1,8 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.orm import sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
-from app import models
+
+Base = declarative_base() # Base class for all models, used to create tables in the database
 
 SQLALCHEMY_DATABASE_URL = "sqlite:///./sql_app.db" # where to connect, in this case a SQLite database file named sql_app.db in the current directory
 
@@ -14,10 +15,6 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine) # Fa
 
 # defining the database models using SQL Alchemy's ORM
 
-class Base (DeclarativeBase):
-    pass
-
-# creates the tables in the database based on the defined models, if tables do not exist already 
-# for testing purposes just a sqllite db 
-Base.metadata.create_all(bind=engine)  
+# class Base (DeclarativeBase):
+#     pass
 

@@ -9,7 +9,6 @@ import UserProfile from './components/UserProfile.jsx';
 in App.jsx is the main UI defined of the App
 */
 
-
 const App = () => {
     return (
 
